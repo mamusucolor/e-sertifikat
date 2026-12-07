@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Sertifikat Bimtek KBC 32 JP - Panitia Pelaksana KKMA Bondowoso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-dark: #063724;
+      --emerald-main: #0b5336;
+      --gold-dark: #996d1d;
+      --gold-main: #c59638;
+      --gold-light: #ecd189;
+      --cream-bg: #fcfaf4;
+      --text-dark: #18221d;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #eef2f0;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* ================= PORTAL UI (NON-PRINT) ================= */
+    .portal-header {
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald-main) 100%);
+      color: white;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--gold-main);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    .portal-header h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 0.35rem;
+    }
+
+    .portal-header p {
+      color: #d1fae5;
+      font-size: 0.95rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .search-panel {
+      background: white;
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      margin-bottom: 1.25rem;
+      border: 1px solid #dce5e0;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    @media (max-width: 768px) {
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--emerald-main);
+      box-shadow: 0 0 0 3px rgba(11, 83, 54, 0.14);
+    }
+
+    .results-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .participant-list {
+      max-height: 250px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-top: 0.75rem;
+      background: #fafafa;
+    }
+
+    .participant-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.1rem;
+      border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .participant-item:last-child { border-bottom: none; }
+    .participant-item:hover { background: #ecfdf5; }
+    .participant-item.active {
+      background: #d1fae5;
+      border-left: 4px solid var(--emerald-main);
+    }
+
+    .p-name { font-weight: 700; color: var(--text-dark); font-size: 0.95rem; }
+    .p-school { font-size: 0.82rem; color: var(--text-muted); }
+
+    .badge-kkm {
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .action-tip {
+      font-size: 0.86rem;
+      color: #78350f;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, var(--emerald-main) 0%, var(--emerald-dark) 100%);
+      color: white;
+      border: 1.5px solid var(--gold-main);
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(6, 55, 36, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(6, 55, 36, 0.35);
+    }
+
+    /* ================= CERTIFICATE A4 LANDSCAPE DESIGN ================= */
+    .preview-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      overflow-x: auto;
+      padding-bottom: 3rem;
+    }
+
+    .cert-page {
+      width: 297mm;
+      height: 210mm;
+      background: var(--cream-bg);
+      position: relative;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Decorative SVG Frame & Guilloche Waves */
+    .cert-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cert-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 13mm 20mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Logo & Header Block */
+    .cert-top-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo-wrapper {
+      width: 22mm;
+      height: 22mm;
+      margin-bottom: 2mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-wrapper img,
+    .logo-wrapper svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .kop-line-1 {
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--gold-dark);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .kop-line-2 {
+      font-size: 12pt;
+      font-weight: 800;
+      color: var(--gold-dark);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .kop-line-3 {
+      font-size: 12.5pt;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .kop-line-4 {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: var(--emerald-main);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    /* Title SERTIFIKAT */
+    .cert-title-section {
+      text-align: center;
+      margin-top: 1mm;
+    }
+
+    .cert-main-title {
+      font-family: 'Cinzel', serif;
+      font-size: 33pt;
+      font-weight: 900;
+      color: var(--gold-dark);
+      letter-spacing: 5px;
+      line-height: 1.05;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .cert-number {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 1.5mm;
+    }
+
+    /* Recipient & Description */
+    .cert-middle {
+      text-align: center;
+    }
+
+    .given-label {
+      font-size: 11pt;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 1.5mm;
+    }
+
+    .recipient-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27pt;
+      font-weight: 700;
+      color: #0f172a;
+      display: inline-block;
+      padding: 0 26px 1mm;
+      border-bottom: 2px solid var(--gold-main);
+      line-height: 1.1;
+    }
+
+    .recipient-madrasah {
+      font-size: 12pt;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      margin-top: 2.5mm;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .cert-description {
+      font-size: 10.8pt;
+      color: #1e293b;
+      max-width: 235mm;
+      margin: 3mm auto 0;
+      line-height: 1.5;
+    }
+
+    .event-highlight {
+      display: block;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      margin: 1.5mm 0;
+      letter-spacing: 0.3px;
+    }
+
+    /* Signatures — Disesuaikan ukuran & posisi stempel sesuai contoh DOCX */
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24mm;
+      padding: 0 12mm;
+      font-size: 10.5pt;
+      color: #0f172a;
+      align-items: end;
+    }
+
+    .sig-col {
+      text-align: center;
+      position: relative;
+    }
+
+    .sig-col > div:not(.sig-visual-box) {
+      position: relative;
+      z-index: 3;
+    }
+
+    .sig-visual-box {
+      position: relative;
+      height: 18mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      background-color: transparent;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .sig-visual-box img {
+      position: absolute;
+      width: auto;
+      object-fit: contain;
+      background-color: transparent;
+      mix-blend-mode: multiply;
+      filter: contrast(1.06) brightness(1.02);
+    }
+
+    /* Stempel & TTD Ketua KKMA (segi lima + tanda tangan kanan) */
+    .sig-img-kkma {
+      height: 36mm;
+      max-width: none;
+      top: -11mm;
+      left: 50%;
+      transform: translateX(-56%);
+    }
+
+    /* Stempel & TTD Ketua Panitia (persegi panjang + tanda tangan kanan) */
+    .sig-img-panitia {
+      height: 36mm;
+      max-width: none;
+      top: -8mm;
+      left: 44%;
+      transform: translateX(-56%);
+    }
+
+    .sig-person {
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    /* ================= PAGE 2: STRUKTUR MATERI 32 JP ================= */
+    .p2-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 15mm 22mm 15mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .p2-title-box {
+      text-align: center;
+      border-bottom: 2px solid var(--gold-main);
+      padding-bottom: 3mm;
+    }
+
+    .p2-title-box h2 {
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      text-transform: uppercase;
+      line-height: 1.35;
+      letter-spacing: 0.4px;
+    }
+
+    .p2-subtitle {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-top: 1mm;
+    }
+
+    .materi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.6pt;
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .materi-table th {
+      background: linear-gradient(180deg, var(--emerald-main) 0%, var(--emerald-dark) 100%);
+      color: white;
+      font-weight: 700;
+      padding: 6.5px 10px;
+      border: 1px solid var(--emerald-dark);
+      text-align: center;
+    }
+
+    .materi-table td {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+
+    .materi-table tr:nth-child(even) td {
+      background-color: #f8faf9;
+    }
+
+    .materi-table tfoot td {
+      background-color: #ecfdf5;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-dark);
+      padding: 7px 10px;
+    }
+
+    .text-center { text-align: center; }
+
+    /* ================= PRINT MEDIA QUERY ================= */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      .sig-visual-box img {
+        mix-blend-mode: multiply !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body { background: none; }
+      .no-print { display: none !important; }
+      .preview-wrapper {
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+      .cert-page {
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .cert-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PORTAL PENCARIAN (TIDAK IKUT TERCETAK) -->
+  <header class="portal-header no-print">
+    <h1>Portal Unduh E-Sertifikat Mandiri (32 JP)</h1>
+    <p>Panitia Pelaksana Kegiatan Bimtek Kurikulum Berbasis Cinta (KBC) — KKMA Kabupaten Bondowoso</p>
+  </header>
+
+  <main class="container no-print">
+    <section class="search-panel">
+      <div class="search-grid">
+        <div class="form-group">
+          <label for="searchInput">Cari Nama Peserta atau Nama Madrasah</label>
+          <input type="text" id="searchInput" class="form-control" placeholder="Ketik nama Anda atau nama madrasah (contoh: Rieke / MAN Bondowoso)..." />
+        </div>
+        <div class="form-group">
+          <label for="kkmFilter">Filter Kelompok Kerja (KKM)</label>
+          <select id="kkmFilter" class="form-control">
+            <option value="ALL">Semua KKM (01 - 05)</option>
+            <option value="KKM 01">KKM 01</option>
+            <option value="KKM 02">KKM 02</option>
+            <option value="KKM 03">KKM 03</option>
+            <option value="KKM 04">KKM 04</option>
+            <option value="KKM 05">KKM 05</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="customNoInput">Nomor Sertifikat (Otomatis / Edit)</label>
+          <input type="text" id="customNoInput" class="form-control" />
+        </div>
+      </div>
+
+      <div class="results-info">
+        <span id="resultCount">Menampilkan seluruh peserta terdaftar</span>
+        <span>Klik nama peserta pada daftar di bawah untuk pratinjau sertifikat</span>
+      </div>
+
+      <div class="participant-list" id="participantList"></div>
+    </section>
+
+    <div class="action-bar">
+      <div class="action-tip">
+        <strong>Cara Download PDF:</strong> Klik tombol <b>Download PDF / Cetak</b>, lalu pada jendela cetak pilih Tujuan <b>"Simpan sebagai PDF / Save as PDF"</b> (Ukuran Kertas: <b>A4</b>, Tata Letak: <b>Lanskap / Landscape</b>, Margin: <b>Tidak Ada / None</b>).
+      </div>
+      <button class="btn-download" onclick="window.print()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        Download PDF / Cetak
+      </button>
+    </div>
+  </main>
+
+  <!-- AREA PRATINJAU SERTIFIKAT (2 HALAMAN A4 LANDSCAPE) -->
+  <div class="preview-wrapper">
+
+    <!-- ==================== HALAMAN 1: DEPAN ==================== -->
+    <div class="cert-page">
+      <svg class="cert-bg-svg" viewBox="0 0 1122 794" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9c6e1b"/>
+            <stop offset="35%" stop-color="#e4c269"/>
+            <stop offset="65%" stop-color="#b48528"/>
+            <stop offset="100%" stop-color="#f0d588"/>
+          </linearGradient>
+          <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#053220"/>
+            <stop offset="100%" stop-color="#0d5c3c"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="1122" height="794" fill="#fcfaf4"/>
+        <polygon points="0,0 165,0 0,165" fill="url(#greenGrad)"/>
+        <polygon points="1122,0 957,0 1122,165" fill="url(#greenGrad)"/>
+        <polygon points="0,794 165,794 0,629" fill="url(#greenGrad)"/>
+        <polygon points="1122,794 957,794 1122,629" fill="url(#greenGrad)"/>
+        <rect x="18" y="18" width="1086" height="758" fill="none" stroke="url(#goldGrad)" stroke-width="7"/>
+        <rect x="28" y="28" width="1066" height="738" fill="none" stroke="#0b5336" stroke-width="1.5"/>
+        <path d="M 30 735 Q 280 680 561 735 T 1092 735" fill="none" stroke="#c59638" stroke-width="0.9" opacity="0.35"/>
+        <path d="M 30 745 Q 280 690 561 745 T 1092 745" fill="none" stroke="#0b5336" stroke-width="0.9" opacity="0.25"/>
+        <path d="M 30 755 Q 280 700 561 755 T 1092 755" fill="none" stroke="#c59638" stroke-width="0.9" opacity="0.35"/>
+      </svg>
+
+      <div class="cert-content">
+        <div class="cert-top-header">
+          <div class="logo-wrapper">
+            <img src="https://res.cloudinary.com/b01feygr/image/upload/v1796616810/KKM_MA.png" alt="Logo Panitia Pelaksana KKMA Bondowoso" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <svg style="display:none;" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+              <path d="M120 12 C145 38, 185 38, 212 65 C208 102, 224 135, 206 170 C172 178, 150 206, 120 226 C90 206, 68 178, 34 170 C16 135, 32 102, 28 65 C55 38, 95 38, 120 12 Z" fill="#0d6338" stroke="#d94e1f" stroke-width="6"/>
+              <path d="M120 20 C142 44, 180 44, 204 69 C200 103, 215 133, 198 165 C167 173, 147 198, 120 217 C93 198, 73 173, 42 165 C25 133, 40 103, 36 69 C60 44, 98 44, 120 20 Z" fill="none" stroke="#f4b41a" stroke-width="2.5"/>
+              <polygon points="120,68 124,79 136,79 126,86 130,97 120,90 110,97 114,86 104,79 116,79" fill="#facc15"/>
+              <path d="M88 106 Q104 102 120 108 Q136 102 152 106 L152 136 Q136 132 120 138 Q104 132 88 136 Z" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+              <line x1="120" y1="108" x2="120" y2="138" stroke="#1e293b" stroke-width="2"/>
+              <text x="120" y="54" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">KELOMPOK KERJA MADRASAH</text>
+              <text x="120" y="65" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="700" font-family="sans-serif">MADRASAH ALIYAH</text>
+              <rect x="44" y="144" width="152" height="19" rx="4" fill="#172554" stroke="#eab308" stroke-width="2"/>
+              <text x="120" y="157" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="800" font-family="sans-serif">PANITIA PELAKSANA</text>
+              <rect x="78" y="165" width="84" height="15" rx="3" fill="#ffffff" stroke="#0d6338" stroke-width="1.5"/>
+              <text x="120" y="176" text-anchor="middle" fill="#064e3b" font-size="10" font-weight="800" font-family="sans-serif">KKM-MA</text>
+              <text x="120" y="196" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">BONDOWOSO</text>
+            </svg>
+          </div>
+          <div class="kop-line-1">PANITIA PELAKSANA</div>
+          <div class="kop-line-2">KEGIATAN BIMTEK KURIKULUM BERBASIS CINTA</div>
+          <div class="kop-line-3">KELOMPOK KERJA MADRASAH ALIYAH (KKMA)</div>
+          <div class="kop-line-4">KABUPATEN BONDOWOSO</div>
+        </div>
+
+        <div class="cert-title-section">
+          <div class="cert-main-title">SERTIFIKAT</div>
+          <div class="cert-number">Nomor: <span id="certNoDisplay">001/PAN-BIMTEK.KBC/KKMA/2026</span></div>
+        </div>
+
+        <div class="cert-middle">
+          <div class="given-label">Diberikan Kepada:</div>
+          <div class="recipient-name" id="certNameDisplay">Rieke Aristiowati, S.Ag., M.Pd.I</div>
+          <div class="recipient-madrasah" id="certSchoolDisplay">MAN BONDOWOSO</div>
+
+          <div class="cert-description">
+            Atas partisipasinya sebagai <strong>PESERTA</strong> dalam Kegiatan Bimbingan Teknis:
+            <span class="event-highlight">“IMPLEMENTASI KURIKULUM BERBASIS CINTA (KBC)”</span>
+            Yang diselenggarakan oleh Kelompok Kerja Madrasah Aliyah (KKMA) Kabupaten Bondowoso<br>
+            pada Hari <strong>Sabtu, 12 September 2026</strong> bertempat di <strong>Mahkota Meeting Room, Dreamland Hotel &amp; Lounge, Bondowoso</strong>.
+          </div>
+        </div>
+
+        <!-- TANDA TANGAN & STEMPEL -->
+        <div class="signatures-grid">
+          <div class="sig-col">
+            <div>Mengetahui,</div>
+            <div>Ketua KKMA Kabupaten Bondowoso</div>
+            <div class="sig-visual-box">
+              <img class="sig-img-kkma" src="https://res.cloudinary.com/b01feygr/image/upload/v1796615647/ttd_kkm_ma-fotor-bg-remover-20261207101734.png" alt="Stempel dan Tanda Tangan Ketua KKMA" />
+            </div>
+            <div class="sig-person">H. Santoso, S.Ag, M.Pd</div>
+          </div>
+          <div class="sig-col">
+            <div>Bondowoso, 12 September 2026</div>
+            <div>Ketua Panitia Bimtek KBC</div>
+            <div class="sig-visual-box">
+              <img class="sig-img-panitia" src="https://res.cloudinary.com/b01feygr/image/upload/v1796615637/tanda_tangan_panitia.png" alt="Stempel dan Tanda Tangan Ketua Panitia" />
+            </div>
+            <div class="sig-person">Imron Masyhuri. S.Pd</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HALAMAN 2: BELAKANG (STRUKTUR MATERI) ==================== -->
+    <div class="cert-page">
+      <svg class="cert-bg-svg" viewBox="0 0 1122 794" preserveAspectRatio="none">
+        <rect x="0" y="0" width="1122" height="794" fill="#fcfaf4"/>
+        <polygon points="0,0 130,0 0,130" fill="#063724"/>
+        <polygon points="1122,0 992,0 1122,130" fill="#063724"/>
+        <polygon points="0,794 130,794 0,664" fill="#063724"/>
+        <polygon points="1122,794 992,794 1122,664" fill="#063724"/>
+        <rect x="18" y="18" width="1086" height="758" fill="none" stroke="#c59638" stroke-width="6"/>
+        <rect x="28" y="28" width="1066" height="738" fill="none" stroke="#0b5336" stroke-width="1.5"/>
+      </svg>
+
+      <div class="p2-content">
+        <div class="p2-title-box">
+          <h2>
+            STRUKTUR MATERI BIMBINGAN TEKNIS<br>
+            IMPLEMENTASI KURIKULUM BERBASIS CINTA (KBC)<br>
+            KKMA KABUPATEN BONDOWOSO TAHUN 2026
+          </h2>
+          <div class="p2-subtitle">Total Alokasi Waktu: 32 Jam Pelajaran (JP)</div>
+        </div>
+
+        <table class="materi-table">
+          <thead>
+            <tr>
+              <th style="width: 45px;">No</th>
+              <th>Materi Bimbingan Teknis</th>
+              <th style="width: 265px;">Narasumber / Pemateri</th>
+              <th style="width: 75px;">JP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-center">1</td>
+              <td>Kebijakan Kementerian Agama tentang Implementasi KBC dan KMA 1503</td>
+              <td>H. Tofan Hidayat, S.Pd.I, M.Si</td>
+              <td class="text-center">2 JP</td>
+            </tr>
+            <tr>
+              <td class="text-center">2</td>
+              <td>Konsep &amp; Perubahan Mindset KBC (Panca Cinta)</td>
+              <td>Dr. Zarkasyi, M.Pd.I</td>
+              <td class="text-center">6 JP</td>
+            </tr>
+            <tr>
+              <td class="text-center">3</td>
+              <td>Implementasi KBC pada Intrakurikuler</td>
+              <td>Uswatun Hasanah, M.Pd.I</td>
+              <td class="text-center">4 JP</td>
+            </tr>
+            <tr>
+              <td class="text-center">4</td>
+              <td>Implementasi KBC pada Kokurikuler</td>
+              <td>Uswatun Hasanah, M.Pd.I</td>
+              <td class="text-center">4 JP</td>
+            </tr>
+            <tr>
+              <td class="text-center">5</td>
+              <td>Implementasi KBC pada Ekstrakurikuler</td>
+              <td>Dr. Hasan Syaifullah, M.Pd.I</td>
+              <td class="text-center">4 JP</td>
+            </tr>
+            <tr>
+              <td class="text-center">6</td>
+              <td>Implementasi KBC pada Budaya / Iklim Madrasah</td>
+              <td>Dr. Hasan Syaifullah, M.Pd.I</td>
+              <td class="text-center">4 JP</td>
+            </tr>
+            <tr>
+              <td class="text-center">7</td>
+              <td>Analisis Implementasi KBC Pada Madrasah Aliyah, Praktik dan Rencana Tindak Lanjut (RTL)</td>
+              <td>Dr. Hasan Syaifullah, M.Pd.I</td>
+              <td class="text-center">8 JP</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" style="text-align: right; padding-right: 16px;">Total Alokasi Waktu</td>
+              <td class="text-center">32 JP</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="signatures-grid">
+          <div class="sig-col">
+            <div>Mengetahui,</div>
+            <div>Ketua KKMA Kabupaten Bondowoso</div>
+            <div class="sig-visual-box">
+              <img class="sig-img-kkma" src="https://res.cloudinary.com/b01feygr/image/upload/v1796615647/ttd_kkm_ma-fotor-bg-remover-20261207101734.png" alt="Stempel dan Tanda Tangan Ketua KKMA" />
+            </div>
+            <div class="sig-person">H. Santoso, S.Ag, M.Pd</div>
+          </div>
+          <div class="sig-col">
+            <div>Bondowoso, 12 September 2026</div>
+            <div>Ketua Panitia Bimtek KBC</div>
+            <div class="sig-visual-box">
+              <img class="sig-img-panitia" src="https://res.cloudinary.com/b01feygr/image/upload/v1796615637/tanda_tangan_panitia.png" alt="Stempel dan Tanda Tangan Ketua Panitia" />
+            </div>
+            <div class="sig-person">Imron Masyhuri. S.Pd</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const participants = [
+      // KKM 01
+      { no: 1, kkm: "KKM 01", madrasah: "MAN BONDOWOSO", nama: "Rieke Aristiowati, S.Ag., M.Pd.I" },
+      { no: 2, kkm: "KKM 01", madrasah: "MAN BONDOWOSO", nama: "Azizah Nur'aini, S.Pd" },
+      { no: 3, kkm: "KKM 01", madrasah: "MAS NURUL HUDA KONCER", nama: "Saddam Husain, S.Pd.I" },
+      { no: 4, kkm: "KKM 01", madrasah: "MAS NURUL HUDA KONCER", nama: "Kartika Dini Raya, S.Pd" },
+      { no: 7, kkm: "KKM 01", madrasah: "MAS AL IRSYAD", nama: "M. Haryanto, S.Sej." },
+      { no: 8, kkm: "KKM 01", madrasah: "MAS AL IRSYAD", nama: "Zaenol Abidin, S.Pd." },
+      { no: 9, kkm: "KKM 01", madrasah: "MAS NURUL KHALIL", nama: "Djoko Efendi, S.Pd" },
+      { no: 10, kkm: "KKM 01", madrasah: "MAS NURUL KHALIL", nama: "Tasya Asmara Kamila, S.Pd" },
+      { no: 11, kkm: "KKM 01", madrasah: "MAS AL-ANWAR", nama: "Fariq Makluf, S.Pd.I" },
+      { no: 12, kkm: "KKM 01", madrasah: "MAS AL-ANWAR", nama: "Santi Agus Rianti, S.Pd" },
+      { no: 13, kkm: "KKM 01", madrasah: "MAS ATQIA", nama: "Mochammad Ainul Faqih, S.Ag." },
+      { no: 14, kkm: "KKM 01", madrasah: "MAS ATQIA", nama: "Husnul Fadilatus Syarafah, S.Pdi., M.Pd." },
+      { no: 15, kkm: "KKM 01", madrasah: "MAS AL FALAH", nama: "Nuryadi, SE" },
+      { no: 16, kkm: "KKM 01", madrasah: "MAS AL FALAH", nama: "Mega Aristya, S.Pd" },
+      { no: 17, kkm: "KKM 01", madrasah: "MAS BAHRUL ULUM TANGSIL KULON", nama: "Imam Taufik Akbar, S.Pd.I" },
+      { no: 18, kkm: "KKM 01", madrasah: "MAS BAHRUL ULUM TANGSIL KULON", nama: "Novi Sri Widiastutik, S.Si" },
+      { no: 19, kkm: "KKM 01", madrasah: "MAS AL HIDAYAH BATAAN", nama: "Hj. Siti Umairatul Maknun, S.Pd" },
+      { no: 20, kkm: "KKM 01", madrasah: "MAS AL HIDAYAH BATAAN", nama: "Fauzi Rizal, M.Pd" },
+      { no: 21, kkm: "KKM 01", madrasah: "MAS DARUL HIKMAH KONCER KIDUL", nama: "Hokimah, S.Pd.I, M.Pd.I" },
+      { no: 22, kkm: "KKM 01", madrasah: "MAS DARUL HIKMAH KONCER KIDUL", nama: "Ahmad Ibah Sudarmulyo, S.Pd" },
+      { no: 23, kkm: "KKM 01", madrasah: "MAS SALAFIYAH SYAFI'IYAH BATAAN", nama: "Agus Milas, S.Pd.I" },
+      { no: 24, kkm: "KKM 01", madrasah: "MAS SALAFIYAH SYAFI'IYAH BATAAN", nama: "Qurratul Ainiyah, S.Pd.I" },
+      { no: 25, kkm: "KKM 01", madrasah: "MAS MIFTAHUL ULUM PANCORAN", nama: "Eko Handoyo, S.Pd.I" },
+      { no: 26, kkm: "KKM 01", madrasah: "MAS MIFTAHUL ULUM PANCORAN", nama: "Purwanto, S.Pd.I" },
+      { no: 27, kkm: "KKM 01", madrasah: "MAS AL KHAIRIYAH", nama: "Latifah Suwilim, S.Pd.I" },
+      { no: 28, kkm: "KKM 01", madrasah: "MAS AL KHAIRIYAH", nama: "Fatimah Umar, S.Pd.I" },
+
+      // KKM 02
+      { no: 29, kkm: "KKM 02", madrasah: "MAS DARUL FALAH", nama: "Bambang Hadi Siswanto, SE" },
+      { no: 30, kkm: "KKM 02", madrasah: "MAS DARUL FALAH", nama: "Ali Murtada, S.Si" },
+      { no: 31, kkm: "KKM 02", madrasah: "MAS NURUL FATA", nama: "Indah Fitriawati, S.Pd." },
+      { no: 32, kkm: "KKM 02", madrasah: "MAS NURUL FATA", nama: "Esti Hartatik, S.Si." },
+      { no: 33, kkm: "KKM 02", madrasah: "MAS NURUT TAQWA", nama: "Sidik Mursidi, S.Th.I" },
+      { no: 34, kkm: "KKM 02", madrasah: "MAS NURUT TAQWA", nama: "Ahmad Fausi, S.Pd" },
+      { no: 35, kkm: "KKM 02", madrasah: "MAS NURUL JADID LUMUTAN", nama: "Ekalia Virgonita, S.Pd" },
+      { no: 36, kkm: "KKM 02", madrasah: "MAS NURUL JADID LUMUTAN", nama: "Maria Rita Sukardi, S.Pd" },
+      { no: 37, kkm: "KKM 02", madrasah: "MAS MIFTAHUL HIDAYAH", nama: "Ali Makruf Wahyudi, S.Pd" },
+      { no: 38, kkm: "KKM 02", madrasah: "MAS MIFTAHUL HIDAYAH", nama: "Riris Sugiati, S.Pd" },
+      { no: 39, kkm: "KKM 02", madrasah: "MAS AL-IRSYAD TENGARAN 6 BONDOWOSO", nama: "Said Salim Bafadal, Lc." },
+      { no: 40, kkm: "KKM 02", madrasah: "MAS AL-IRSYAD TENGARAN 6 BONDOWOSO", nama: "Hidayat Nur Maulana, S.Pd." },
+      { no: 41, kkm: "KKM 02", madrasah: "MAS NURUL ULUM CINDOGO", nama: "Rahmatilla, S.Pd.I" },
+      { no: 42, kkm: "KKM 02", madrasah: "MAS NURUL ULUM CINDOGO", nama: "Ahmad Subakir, S.Pd.I" },
+      { no: 43, kkm: "KKM 02", madrasah: "MAS NURUL HUDA NOGOSARI", nama: "Ferdi Hariyanto, S.Pd" },
+      { no: 45, kkm: "KKM 02", madrasah: "MAS BAROKATUL QODIRI", nama: "Lailatun Saniati, S.Pd" },
+      { no: 46, kkm: "KKM 02", madrasah: "MAS BAROKATUL QODIRI", nama: "Lukman Dani" },
+      { no: 47, kkm: "KKM 02", madrasah: "MAS SABILIL MUKARROMAH", nama: "Ahmad Saini, S.Pd" },
+      { no: 48, kkm: "KKM 02", madrasah: "MAS SABILIL MUKARROMAH", nama: "Mustapa Kamaluddin, S.Pd.I" },
+      { no: 49, kkm: "KKM 02", madrasah: "MAS MI'ROJUL IHTIDA'", nama: "Suhartono, S.Pd" },
+      { no: 50, kkm: "KKM 02", madrasah: "MAS MI'ROJUL IHTIDA'", nama: "Khalifa Zdakirotul Faizah, S.H" },
+
+      // KKM 03
+      { no: 51, kkm: "KKM 03", madrasah: "MAS AS SALAM", nama: "Hasan Basri, S.Pd.I, Gr." },
+      { no: 52, kkm: "KKM 03", madrasah: "MAS AS SALAM", nama: "Haifulloh, S.Pd., Gr." },
+      { no: 53, kkm: "KKM 03", madrasah: "MAS AL FARUQ", nama: "Ahmad Umar Hadi, S.Pd" },
+      { no: 54, kkm: "KKM 03", madrasah: "MAS AL FARUQ", nama: "Vindy Aprilia Putri, M.Pd" },
+      { no: 55, kkm: "KKM 03", madrasah: "MAS BUSTANUL ULUM PEKAUMAN", nama: "Helmi, S.Pd.I" },
+      { no: 56, kkm: "KKM 03", madrasah: "MAS BUSTANUL ULUM PEKAUMAN", nama: "Irtifah, S.E" },
+      { no: 57, kkm: "KKM 03", madrasah: "MAS AL IMAM", nama: "Bahrullah, S.Pd.I" },
+      { no: 58, kkm: "KKM 03", madrasah: "MAS AL IMAM", nama: "Ernawati, M.Si" },
+      { no: 59, kkm: "KKM 03", madrasah: "MAS AL AZIZ", nama: "Abd Munir, S.Pd" },
+      { no: 60, kkm: "KKM 03", madrasah: "MAS AL AZIZ", nama: "Mochamad Taufik, S.Pd.I" },
+      { no: 61, kkm: "KKM 03", madrasah: "MAS MIFTAHUL ULUM SUCOLOR", nama: "Umi Maghfiroh, S.Pd" },
+      { no: 62, kkm: "KKM 03", madrasah: "MAS MIFTAHUL ULUM SUCOLOR", nama: "Widia Herlinda Ratih, S.Pd" },
+      { no: 63, kkm: "KKM 03", madrasah: "MAS AL MUSTAQIMY", nama: "Wiwit Sustiawan, SE" },
+      { no: 64, kkm: "KKM 03", madrasah: "MAS AL MUSTAQIMY", nama: "Riski Yana Budiningsih, S.Pd.I" },
+      { no: 65, kkm: "KKM 03", madrasah: "MAS DARUL HUDA", nama: "Nira Mellina Pangestika, M.Pd, Gr" },
+      { no: 66, kkm: "KKM 03", madrasah: "MAS DARUL HUDA", nama: "Zelvia Wigiati, S.Pd" },
+      { no: 67, kkm: "KKM 03", madrasah: "MAS AL HASYIMI", nama: "Bari, S.Pd" },
+      { no: 68, kkm: "KKM 03", madrasah: "MAS AL HASYIMI", nama: "Ahmadi, S.Pd" },
+      { no: 69, kkm: "KKM 03", madrasah: "MAS TAHFIDZ NURUL FALAH", nama: "Wiwit Widiantoro, S.E." },
+      { no: 70, kkm: "KKM 03", madrasah: "MAS TAHFIDZ NURUL FALAH", nama: "Cicik Farida, S.Pd." },
+      { no: 71, kkm: "KKM 03", madrasah: "MAS NURUL HASAN DADAPAN", nama: "Ahmad Fatahillah, S.Ag" },
+      { no: 72, kkm: "KKM 03", madrasah: "MAS NURUL HASAN DADAPAN", nama: "Bahrudin Rasyid, S.Pd" },
+      { no: 73, kkm: "KKM 03", madrasah: "MAS AR RIDWAN", nama: "Muhammad Ruslan Hamidi, S.H., Gr." },
+      { no: 74, kkm: "KKM 03", madrasah: "MAS AR RIDWAN", nama: "Agus Kadarmanto, M.Si." },
+      { no: 75, kkm: "KKM 03", madrasah: "MAS MIFTAHUL ULUM GRUJUAN KIDUL", nama: "Siti Hanafiah, SE" },
+      { no: 76, kkm: "KKM 03", madrasah: "MAS MIFTAHUL ULUM GRUJUAN KIDUL", nama: "Rina Cahyani, S.Pd.I" },
+      { no: 77, kkm: "KKM 03", madrasah: "MAS BUSTANUL ULUM GRUJUAN LOR", nama: "Babun Hariyanto, S.Pd" },
+      { no: 78, kkm: "KKM 03", madrasah: "MAS BUSTANUL ULUM GRUJUAN LOR", nama: "Dedy Rahmawan, S.Pd" },
+      { no: 79, kkm: "KKM 03", madrasah: "MAS FAJRUL HUDA WAL IMAN", nama: "Subki Muhtadi, S.Pd." },
+      { no: 80, kkm: "KKM 03", madrasah: "MAS FAJRUL HUDA WAL IMAN", nama: "Himmah Malika, S.E" },
+
+      // KKM 04
+      { no: 81, kkm: "KKM 04", madrasah: "MAS HIDAYATULLAH", nama: "Nurrahmad, S.Sos" },
+      { no: 82, kkm: "KKM 04", madrasah: "MAS HIDAYATULLAH", nama: "Amir Faishol, S.Pd" },
+      { no: 83, kkm: "KKM 04", madrasah: "MAS MANBAUL ULUM TANGSIL WETAN", nama: "Moh. Haqqi Assodiqin, S.Pd.I" },
+      { no: 84, kkm: "KKM 04", madrasah: "MAS MANBAUL ULUM TANGSIL WETAN", nama: "Dellya Ramadhan Kartika Sari, S.Pd" },
+      { no: 85, kkm: "KKM 04", madrasah: "MAS AL BAROKAH", nama: "Abdul Wahed, S.Pd.I., M.Pd.I" },
+      { no: 86, kkm: "KKM 04", madrasah: "MAS AL BAROKAH", nama: "Fitria Yuni Romadhon, S.Pd" },
+      { no: 87, kkm: "KKM 04", madrasah: "MAS NURUL KHULUS", nama: "Masfur, S.Pd" },
+      { no: 88, kkm: "KKM 04", madrasah: "MAS NURUL KHULUS", nama: "Moh. Jamhuri, S.Pd" },
+      { no: 89, kkm: "KKM 04", madrasah: "MAS NAHDLATUL ULAMA LOMBOK WETAN", nama: "Mukhlas, S.Hi" },
+      { no: 90, kkm: "KKM 04", madrasah: "MAS NAHDLATUL ULAMA LOMBOK WETAN", nama: "Zainuri, S.Pd.I" },
+      { no: 91, kkm: "KKM 04", madrasah: "MAS AL IKHLAS", nama: "Rudi Anton Prayitno, S.Pd" },
+      { no: 92, kkm: "KKM 04", madrasah: "MAS AL IKHLAS", nama: "Dodik Budianto, S.Pd" },
+      { no: 93, kkm: "KKM 04", madrasah: "MAS NURUL ISLAM JEBUNG LOR", nama: "Sutrisno, S.Pd" },
+      { no: 94, kkm: "KKM 04", madrasah: "MAS NURUL ISLAM JEBUNG LOR", nama: "Siska Fitriandina, S.P." },
+      { no: 95, kkm: "KKM 04", madrasah: "MAS AN NUR", nama: "Moh Yahya, S.Sos.I" },
+      { no: 96, kkm: "KKM 04", madrasah: "MAS AN NUR", nama: "Muhammad Ilyas, S.Pd.I" },
+      { no: 97, kkm: "KKM 04", madrasah: "MAS MIFTAHUL ULUM JEBUNG KIDUL", nama: "Hafid, S.Pd.I" },
+      { no: 98, kkm: "KKM 04", madrasah: "MAS MIFTAHUL ULUM JEBUNG KIDUL", nama: "Lukman Erfan, S.Pd" },
+      { no: 99, kkm: "KKM 04", madrasah: "MAS MIFTAHUL ULUM MASKUNING KULON", nama: "Subhan, S.Pd.I" },
+      { no: 100, kkm: "KKM 04", madrasah: "MAS MIFTAHUL ULUM MASKUNING KULON", nama: "Fajar Andriyanto, S.Pd" },
+      { no: 101, kkm: "KKM 04", madrasah: "MAS AL MAGHFUR MIFTAHUL ULUM", nama: "Yusiana Dewi, S.Pd" },
+      { no: 102, kkm: "KKM 04", madrasah: "MAS AL MAGHFUR MIFTAHUL ULUM", nama: "Muhammad Abdur Rauf, S.Kom" },
+      { no: 103, kkm: "KKM 04", madrasah: "MAS AL MA'ARIF", nama: "Wahyu Fauqun Nuri, S.Kom" },
+      { no: 104, kkm: "KKM 04", madrasah: "MAS AL MA'ARIF", nama: "Lidia Hernaning, S.Pd" },
+      { no: 105, kkm: "KKM 04", madrasah: "MAS RAUDATUL ULUM TEGALJATI", nama: "Sofiyatul Hasanah, S.S." },
+      { no: 106, kkm: "KKM 04", madrasah: "MAS RAUDATUL ULUM TEGALJATI", nama: "Soni Indra Wijaya, S.Pd.I" },
+      { no: 107, kkm: "KKM 04", madrasah: "MAS DARUL ULUM TUMPENG", nama: "Arif Qinanjar, S.Pd" },
+      { no: 108, kkm: "KKM 04", madrasah: "MAS DARUL ULUM TUMPENG", nama: "Yuliana Noviya, S.Sos" },
+      { no: 109, kkm: "KKM 04", madrasah: "MAS NURUL MASAYIKH", nama: "Idris Afandi, S.Pd" },
+      { no: 110, kkm: "KKM 04", madrasah: "MAS NURUL MASAYIKH", nama: "Mohamad Elyas, S.Pd.I" },
+
+      // KKM 05
+      { no: 111, kkm: "KKM 05", madrasah: "MAS ZAINUL BAHAR", nama: "Mohammad Nur, S.Pd" },
+      { no: 112, kkm: "KKM 05", madrasah: "MAS ZAINUL BAHAR", nama: "Ika Bagus Wijaya, S.Pd" },
+      { no: 113, kkm: "KKM 05", madrasah: "MAS NURUS SYAM", nama: "Samsul Huda, S.E" },
+      { no: 114, kkm: "KKM 05", madrasah: "MAS NURUS SYAM", nama: "Muhammad Kurtubi, S.Pd.I" },
+      { no: 115, kkm: "KKM 05", madrasah: "MAS RAUDATUL JANNAH WRINGIN", nama: "Hoirul Anam, S.Pd.I" },
+      { no: 116, kkm: "KKM 05", madrasah: "MAS RAUDATUL JANNAH WRINGIN", nama: "Machfud Effendi, M.Pd" },
+      { no: 117, kkm: "KKM 05", madrasah: "MAS HIDAYATULLAH", nama: "Abdurrahim, S.Pd" },
+      { no: 118, kkm: "KKM 05", madrasah: "MAS HIDAYATULLAH", nama: "Yogie Pradita, S.Kom" },
+      { no: 119, kkm: "KKM 05", madrasah: "MAS AL FURQON CURAHDAMI", nama: "Fawaid Adi Putra, S.Pd.I" },
+      { no: 120, kkm: "KKM 05", madrasah: "MAS AL FURQON CURAHDAMI", nama: "Farid Widya Pulandari, S.Pd" },
+      { no: 121, kkm: "KKM 05", madrasah: "MAS NURUL ISLAM PETUNG", nama: "Faiqatul Himmah, S.Pd.I" },
+      { no: 122, kkm: "KKM 05", madrasah: "MAS NURUL ISLAM PETUNG", nama: "Koirin Nisail Mabbruro, S.Pd" },
+      { no: 123, kkm: "KKM 05", madrasah: "MAS NURUD DHALAM WRINGIN", nama: "Muhammad Mustafa, S.Sos" },
+      { no: 124, kkm: "KKM 05", madrasah: "MAS NURUD DHALAM WRINGIN", nama: "Nining Ike Nur Jannah, S.Pd" },
+      { no: 125, kkm: "KKM 05", madrasah: "MAS DARUL ARIFIN", nama: "Frengky Yudiarto, S.Pd." },
+      { no: 126, kkm: "KKM 05", madrasah: "MAS DARUL ARIFIN", nama: "Ubaidir Rahman, S.Pd." },
+      { no: 127, kkm: "KKM 05", madrasah: "MAS BAROKATUL QODIRI KLABANG AGUNG", nama: "A. Rofiq, S.Pd.I" },
+      { no: 128, kkm: "KKM 05", madrasah: "MAS BAROKATUL QODIRI KLABANG AGUNG", nama: "Yulianto, S.Pd.I" },
+      { no: 129, kkm: "KKM 05", madrasah: "MAS NURUL MUTTAQIN", nama: "Fathorosi, S.Pd.I" },
+      { no: 130, kkm: "KKM 05", madrasah: "MAS NURUL MUTTAQIN", nama: "Miftahul Mubarok, S.Pd" },
+      { no: 131, kkm: "KKM 05", madrasah: "MAS BUSTANUL ULUM 2 LOCARE", nama: "Muallimin, S.Pd.I" },
+      { no: 132, kkm: "KKM 05", madrasah: "MAS BUSTANUL ULUM 2 LOCARE", nama: "Wendy Brama Septian, S.Pd" },
+      { no: 133, kkm: "KKM 05", madrasah: "MAS RAUDATUL ULUM KUPANG", nama: "Muhammad Fausi, S.Kom" },
+      { no: 134, kkm: "KKM 05", madrasah: "MAS RAUDATUL ULUM KUPANG", nama: "Saiful, S.Pd.I" },
+      { no: 135, kkm: "KKM 05", madrasah: "MAS NURUL ISLAM BANYUPUTIH", nama: "Hilyatul Hasanah, M.Pd.I." },
+      { no: 136, kkm: "KKM 05", madrasah: "MAS NURUL ISLAM BANYUPUTIH", nama: "Rizzatul Anam, S.Sos." }
+    ];
+
+    let selectedNo = 1;
+
+    const searchInput = document.getElementById('searchInput');
+    const kkmFilter = document.getElementById('kkmFilter');
+    const customNoInput = document.getElementById('customNoInput');
+    const participantList = document.getElementById('participantList');
+    const resultCount = document.getElementById('resultCount');
+
+    const certNoDisplay = document.getElementById('certNoDisplay');
+    const certNameDisplay = document.getElementById('certNameDisplay');
+    const certSchoolDisplay = document.getElementById('certSchoolDisplay');
+
+    function formatCertNumber(no) {
+      const padded = String(no).padStart(3, '0');
+      return `${padded}/PAN-BIMTEK.KBC/KKMA/2026`;
+    }
+
+    function selectParticipant(p) {
+      selectedNo = p.no;
+      const formattedNo = formatCertNumber(p.no);
+      customNoInput.value = formattedNo;
+      certNoDisplay.textContent = formattedNo;
+      certNameDisplay.textContent = p.nama;
+      certSchoolDisplay.textContent = p.madrasah;
+      document.title = `E-Sertifikat_${p.nama.replace(/[^a-zA-Z0-9]/g, '_')}`;
+      renderList();
+    }
+
+    function renderList() {
+      const query = searchInput.value.toLowerCase().trim();
+      const kkm = kkmFilter.value;
+
+      const filtered = participants.filter(p => {
+        const matchQuery = p.nama.toLowerCase().includes(query) || p.madrasah.toLowerCase().includes(query);
+        const matchKkm = kkm === 'ALL' || p.kkm === kkm;
+        return matchQuery && matchKkm;
+      });
+
+      resultCount.textContent = `Menampilkan ${filtered.length} dari ${participants.length} peserta`;
+
+      if (filtered.length === 0) {
+        participantList.innerHTML = `<div style="padding: 1.5rem; text-align: center; color: #64748b;">Nama peserta atau madrasah tidak ditemukan.</div>`;
+        return;
+      }
+
+      participantList.innerHTML = filtered.map(p => `
+        <div class="participant-item ${p.no === selectedNo ? 'active' : ''}" onclick='selectParticipant(${JSON.stringify(p).replace(/'/g, "&apos;")})'>
+          <div>
+            <div class="p-name">${p.nama}</div>
+            <div class="p-school">${p.madrasah}</div>
+          </div>
+          <span class="badge-kkm">${p.kkm} • No. ${String(p.no).padStart(3, '0')}</span>
+        </div>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', renderList);
+    kkmFilter.addEventListener('change', renderList);
+    customNoInput.addEventListener('input', (e) => {
+      certNoDisplay.textContent = e.target.value;
+    });
+
+    selectParticipant(participants[0]);
+  </script>
+</body>
+</html>
